@@ -12,46 +12,49 @@
     }
 
     body {
-      background-color: #0d0e15;
+      background-color: #0b0c10;
       color: #fff;
       font-family: 'Consolas', 'Fira Code', 'Courier New', monospace;
       display: flex;
       justify-content: center;
       align-items: center;
       min-height: 100vh;
-      overflow: hidden;
+      padding: 20px 10px;
+      overflow-x: hidden;
     }
 
     .container {
       position: relative;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       width: 100%;
-      max-width: 900px;
-      height: 500px;
+      max-width: 450px;
+      gap: 20px;
     }
 
-    /* نافذة محرّر الكود (اليسار) */
+    /* نافذة محرّر الكود */
     .editor-card {
-      background-color: rgba(30, 22, 35, 0.75);
-      border: 1px solid rgba(255, 105, 180, 0.2);
+      background-color: rgba(25, 18, 30, 0.85);
+      border: 1px solid rgba(255, 105, 180, 0.25);
       border-radius: 16px;
-      padding: 24px;
-      width: 380px;
-      backdrop-filter: blur(10px);
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
-      font-size: 14px;
-      line-height: 1.6;
+      padding: 20px;
+      width: 100%;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      font-size: 13px;
+      line-height: 1.8;
       z-index: 2;
     }
 
     .code-line {
-      white-space: pre;
+      white-space: pre-wrap;
+      word-break: break-all;
       margin-bottom: 4px;
       opacity: 0;
-      transform: translateY(5px);
-      transition: all 0.3s ease;
+      transform: translateY(6px);
+      transition: all 0.5s ease;
     }
 
     .code-line.visible {
@@ -64,13 +67,11 @@
     .operator { color: #ff79c6; }
     .method { color: #50fa7b; }
     .string { color: #f1fa8c; }
-    .comment { color: #6272a4; }
 
-    /* منطقة الرسم (اليمين) */
+    /* منطقة الرسم (القلب والنص) */
     .canvas-container {
       position: relative;
-      width: 400px;
-      height: 400px;
+      width: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -80,20 +81,20 @@
     /* تأثير التوهج خلف القلب */
     .glow-effect {
       position: absolute;
-      width: 180px;
-      height: 180px;
-      background: radial-gradient(circle, rgba(255, 40, 80, 0.8) 0%, rgba(255, 0, 50, 0) 70%);
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(255, 0, 76, 0.85) 0%, rgba(255, 0, 50, 0) 70%);
       border-radius: 50%;
-      top: 45%;
+      top: 40%;
       left: 50%;
       transform: translate(-50%, -50%) scale(0);
-      transition: transform 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.27);
+      transition: transform 1.8s cubic-bezier(0.175, 0.885, 0.32, 1.27);
       z-index: 1;
-      filter: blur(20px);
+      filter: blur(25px);
     }
 
     .glow-effect.active {
-      transform: translate(-50%, -50%) scale(1.6);
+      transform: translate(-50%, -50%) scale(1.7);
     }
 
     canvas {
@@ -101,61 +102,38 @@
       z-index: 2;
     }
 
-    /* نص I love you */
+    /* نص I love you - تم توضيحه وتكبيره */
     .text-love {
-      margin-top: 20px;
-      font-size: 28px;
-      font-weight: bold;
-      color: #ff4d6d;
-      text-shadow: 0 0 15px rgba(255, 77, 109, 0.8);
-      font-family: 'Georgia', serif;
-      height: 35px;
-      z-index: 2;
+      margin-top: 10px;
+      font-size: 32px;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: 2px;
+      text-shadow: 
+        0 0 10px #ff0055,
+        0 0 20px #ff0055,
+        0 0 40px #ff0055,
+        0 0 60px #ff0055;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 45px;
+      z-index: 3;
+      text-align: center;
     }
 
     .cursor {
       display: inline-block;
-      width: 8px;
-      height: 18px;
-      background-color: #ff79c6;
-      margin-left: 4px;
+      width: 10px;
+      height: 26px;
+      background-color: #ff3366;
+      margin-left: 5px;
       animation: blink 0.8s infinite;
       vertical-align: middle;
+      box-shadow: 0 0 8px #ff3366;
     }
 
     @keyframes blink {
       0%, 100% { opacity: 1; }
       50% { opacity: 0; }
-    }
-
-    /* نسخة الهاتف */
-    @media (max-width: 800px) {
-      html, body { height: 100%; }
-      body { min-height: 100dvh; padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px); }
-      .container {
-        flex-direction: column;
-        height: 100dvh;
-        max-width: 100%;
-        padding: 16px;
-        gap: 12px;
-      }
-      .editor-card {
-        width: 100%;
-        max-width: 360px;
-        padding: 14px 16px;
-        font-size: 12px;
-        line-height: 1.5;
-      }
-      .code-line { margin-bottom: 2px; }
-      .canvas-container {
-        width: 100%;
-        max-width: 360px;
-        height: auto;
-        flex: 1;
-        min-height: 0;
-      }
-      canvas { width: min(78vw, 300px); height: auto; }
-      .text-love { font-size: 24px; margin-top: 8px; }
     }
   </style>
 </head>
@@ -190,8 +168,8 @@
     <!-- منطقة رسم القلب والنص -->
     <div class="canvas-container">
       <div class="glow-effect" id="glow"></div>
-      <canvas id="heartCanvas" width="300" height="300"></canvas>
-      <div class="text-love" id="loveText"></div>
+      <canvas id="heartCanvas" width="280" height="250"></canvas>
+      <div class="text-love" id="loveText"><span class="cursor"></span></div>
     </div>
   </div>
 
@@ -201,11 +179,9 @@
     const glow = document.getElementById('glow');
     const loveText = document.getElementById('loveText');
 
-    // مركز الرسم
-    const cx = 150;
-    const cy = 140;
+    const cx = 140;
+    const cy = 120;
 
-    // دالة لتطبيق تأخير زمني
     const delay = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 
     // رسم إطار القلب
@@ -213,7 +189,7 @@
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.beginPath();
       ctx.strokeStyle = '#ff3366';
-      ctx.lineWidth = 3;
+      ctx.lineWidth = 3.5;
       ctx.lineCap = 'round';
 
       const totalPoints = 100;
@@ -221,12 +197,11 @@
 
       for (let i = 0; i <= currentPoints; i++) {
         const t = (i / totalPoints) * Math.PI * 2;
-        // معادلة رسم شكل القلب الرياضياتي
         const x = 16 * Math.pow(Math.sin(t), 3);
         const y = -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t));
 
-        const px = cx + x * 6;
-        const py = cy + y * 6;
+        const px = cx + x * 5.5;
+        const py = cy + y * 5.5;
 
         if (i === 0) ctx.moveTo(px, py);
         else ctx.lineTo(px, py);
@@ -234,97 +209,101 @@
       ctx.stroke();
     }
 
-    // رسم تفاصيل الشرايين والتشريح العلوي للقلب
+    // رسم الشرايين والتفاصيل العلوية
     function drawArteries(progress) {
       ctx.strokeStyle = '#ff3366';
-      ctx.lineWidth = 2.5;
+      ctx.lineWidth = 3;
 
-      // الشريان الأيسر العلوي
       ctx.beginPath();
-      ctx.moveTo(cx - 20, cy - 65);
-      ctx.bezierCurveTo(cx - 30, cy - 100, cx - 10, cy - 110, cx - 15, cy - 120 * progress);
+      ctx.moveTo(cx - 18, cy - 58);
+      ctx.bezierCurveTo(cx - 28, cy - 88, cx - 10, cy - 98, cx - 14, cy - 108 * progress);
       ctx.stroke();
 
-      // الشريان الأوسط العلوي
       ctx.beginPath();
-      ctx.moveTo(cx, cy - 75);
-      ctx.bezierCurveTo(cx - 5, cy - 105, cx + 15, cy - 115, cx + 10, cy - 125 * progress);
+      ctx.moveTo(cx, cy - 66);
+      ctx.bezierCurveTo(cx - 5, cy - 92, cx + 14, cy - 102, cx + 9, cy - 112 * progress);
       ctx.stroke();
 
-      // الشريان الأيمن العلوي
       ctx.beginPath();
-      ctx.moveTo(cx + 25, cy - 60);
-      ctx.bezierCurveTo(cx + 35, cy - 85, cx + 45, cy - 95, cx + 50, cy - 105 * progress);
+      ctx.moveTo(cx + 22, cy - 54);
+      ctx.bezierCurveTo(cx + 32, cy - 76, cx + 40, cy - 86, cx + 44, cy - 94 * progress);
       ctx.stroke();
     }
 
-    // تعبئة القلب باللون الأحمر مع التوهج
+    // تعبئة القلب باللون الأحمر التراكمي
     function fillHeart() {
       ctx.beginPath();
       for (let i = 0; i <= 100; i++) {
         const t = (i / 100) * Math.PI * 2;
         const x = 16 * Math.pow(Math.sin(t), 3);
         const y = -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t));
-        const px = cx + x * 6;
-        const py = cy + y * 6;
+        const px = cx + x * 5.5;
+        const py = cy + y * 5.5;
 
         if (i === 0) ctx.moveTo(px, py);
         else ctx.lineTo(px, py);
       }
-      ctx.fillStyle = '#ff0033';
-      ctx.shadowColor = '#ff0044';
-      ctx.shadowBlur = 20;
+      ctx.fillStyle = '#ff0044';
+      ctx.shadowColor = '#ff0055';
+      ctx.shadowBlur = 25;
       ctx.fill();
     }
 
-    // تأثير كتابة النص حرفاً بحرف
+    // تأثير كتابة النص بطريقة بطيئة وواضحة
     async function typeText(text) {
+      loveText.innerHTML = '<span class="cursor"></span>';
       for (let i = 0; i < text.length; i++) {
-        loveText.textContent += text[i];
-        await delay(120);
+        const char = text[i];
+        const textNode = document.createTextNode(char);
+        loveText.insertBefore(textNode, loveText.querySelector('.cursor'));
+        await delay(220); // زيادة بطء طباعة الحروف
       }
     }
 
-    // التسلسل الزمكاني للحركة
+    // تسلسل عرض الأكواد والرسم بطريقة هادئة وواضحة
     async function runAnimation() {
-      await delay(500);
+      await delay(800);
 
       // السطر 1
       document.getElementById('line1').classList.add('visible');
-      await delay(800);
+      await delay(1200);
 
-      // السطر 2: رسم الإطار الخارجي
+      // السطر 2: رسم إطار القلب
       document.getElementById('line2').classList.add('visible');
-      for (let p = 0; p <= 1; p += 0.04) {
+      await delay(500);
+      for (let p = 0; p <= 1; p += 0.02) { // بطء أكثر في الرسم
         drawHeartOutline(p);
-        await delay(20);
-      }
-      await delay(400);
-
-      // السطر 3 و 4: رسم الشرايين والتفاصيل
-      document.getElementById('line3').classList.add('visible');
-      document.getElementById('line4').classList.add('visible');
-      document.getElementById('line5').classList.add('visible');
-      for (let p = 0; p <= 1; p += 0.05) {
-        drawHeartOutline(1);
-        drawArteries(p);
         await delay(25);
       }
-      await delay(500);
+      await delay(800);
+
+      // الأسطر 3 و 4 و 5: رسم الشرايين
+      document.getElementById('line3').classList.add('visible');
+      await delay(400);
+      document.getElementById('line4').classList.add('visible');
+      await delay(400);
+      document.getElementById('line5').classList.add('visible');
+      await delay(600);
+
+      for (let p = 0; p <= 1; p += 0.03) {
+        drawHeartOutline(1);
+        drawArteries(p);
+        await delay(30);
+      }
+      await delay(1000);
 
       // السطر 6: التعبئة والتوهج
       document.getElementById('line6').classList.add('visible');
       fillHeart();
       glow.classList.add('active');
-      await delay(600);
+      await delay(1200);
 
-      // السطر 7: طباعة النص
+      // السطر 7: طباعة النص ببطء ووضوح
       document.getElementById('line7').classList.add('visible');
-      await delay(300);
+      await delay(800);
       await typeText('I love you');
     }
 
-    // تشغيل الحركة عند تحميل الصفحة
     window.onload = runAnimation;
   </script>
 </body>
